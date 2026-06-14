@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920" />
+  <title>ASEAN LIVE BOXING</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background layers -->
+  <div id="bg-layer"></div>
+  <div id="crowd-layer"></div>
+
+  <!-- Arena -->
+  <div id="arena">
+
+    <!-- Top HUD -->
+    <div id="hud">
+      <div id="hud-left">
+        <div class="flag-icon">🇮🇩</div>
+        <div class="fighter-name">INDONESIA</div>
+        <div class="hp-wrap">
+          <div class="hp-bar-bg">
+            <div id="hp-bar-id" class="hp-bar hp-red"></div>
+          </div>
+          <span id="hp-text-id" class="hp-number">1000</span>
+        </div>
+      </div>
+
+      <div id="hud-center">
+        <div id="round-label">ROUND</div>
+        <div id="round-number">1</div>
+        <div id="timer-display">03:00</div>
+        <div id="vs-label">VS</div>
+      </div>
+
+      <div id="hud-right">
+        <div class="flag-icon">🇲🇾</div>
+        <div class="fighter-name">MALAYSIA</div>
+        <div class="hp-wrap reverse">
+          <span id="hp-text-my" class="hp-number">1000</span>
+          <div class="hp-bar-bg">
+            <div id="hp-bar-my" class="hp-bar hp-blue"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ring -->
+    <div id="ring">
+
+      <!-- Ring ropes -->
+      <div id="ropes">
+        <div class="rope rope-top"></div>
+        <div class="rope rope-mid"></div>
+        <div class="rope rope-bot"></div>
+        <div class="rope-post left-post"></div>
+        <div class="rope-post right-post"></div>
+      </div>
+
+      <!-- Ring canvas floor -->
+      <div id="ring-floor"></div>
+
+      <!-- Fighter: Indonesia (left) -->
+      <div id="fighter-id" class="fighter left-fighter">
+        <div class="damage-pool" id="dmg-pool-id"></div>
+        <img id="sprite-id" src="indonesia_idle.png" alt="Indonesia" />
+        <div class="fighter-shadow"></div>
+      </div>
+
+      <!-- Fighter: Malaysia (right) -->
+      <div id="fighter-my" class="fighter right-fighter">
+        <div class="damage-pool" id="dmg-pool-my"></div>
+        <img id="sprite-my" src="malaysia_idle.png" alt="Malaysia" />
+        <div class="fighter-shadow"></div>
+      </div>
+
+      <!-- Hit effects container -->
+      <div id="hit-effects"></div>
+    </div>
+
+    <!-- KO Screen -->
+    <div id="ko-screen" class="hidden">
+      <div id="ko-text">KNOCK OUT!</div>
+      <div id="winner-text"></div>
+      <button id="btn-restart">▶ BABAK BARU</button>
+    </div>
+
+    <!-- Test Controls -->
+    <div id="controls">
+      <div class="ctrl-title">🎮 TEST ATTACK</div>
+      <button class="btn-attack" onclick="GameEngine.testAttack('malaysia')">🇮🇩 Indonesia Serang</button>
+      <button class="btn-attack" onclick="GameEngine.testAttack('indonesia')">🇲🇾 Malaysia Serang</button>
+      <button class="btn-reset" onclick="GameEngine.reset()">🔄 Reset</button>
+    </div>
+
+    <!-- Live feed ticker -->
+    <div id="live-ticker">
+      <span id="ticker-text">⚡ Selamat datang di ASEAN LIVE BOXING! Kirim gift untuk mendukung jagoan kamu!</span>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

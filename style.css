@@ -1,0 +1,471 @@
+/* =====================================================
+   ASEAN LIVE BOXING — style.css
+   1920 × 1080 OBS Browser Source
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;700&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --red:        #e8001e;
+  --red-dark:   #9b0013;
+  --blue:       #0033a0;
+  --blue-dark:  #001f60;
+  --gold:       #f5c400;
+  --white:      #ffffff;
+  --ring-canvas:#1a0a00;
+  --ring-side:  #5c1a00;
+  --rope1:      #e8001e;
+  --rope2:      #ffffff;
+  --rope3:      #0033a0;
+  --shadow:     rgba(0,0,0,0.55);
+  --hud-bg:     rgba(0,0,0,0.78);
+  --font-title: 'Bebas Neue', Impact, sans-serif;
+  --font-body:  'Oswald', Arial Narrow, sans-serif;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0a0608;
+  font-family: var(--font-body);
+}
+
+/* ── Background ── */
+#bg-layer {
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 0%, #3b0a00 0%, #0a0608 65%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  z-index: 0;
+}
+
+#crowd-layer {
+  position: fixed; inset: 0;
+  background: radial-gradient(ellipse at 50% 110%, rgba(232,0,30,0.12) 0%, transparent 60%);
+  z-index: 1;
+}
+
+/* ── Arena wrapper ── */
+#arena {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HUD Bar ── */
+#hud {
+  width: 100%;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--hud-bg);
+  border-bottom: 3px solid var(--gold);
+  padding: 0 40px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+#hud-left, #hud-right {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 720px;
+}
+#hud-right { align-items: flex-end; }
+
+.flag-icon { font-size: 36px; line-height: 1; }
+.fighter-name {
+  font-family: var(--font-title);
+  font-size: 34px;
+  letter-spacing: 3px;
+  color: var(--white);
+  text-shadow: 0 0 20px var(--gold);
+}
+
+.hp-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hp-wrap.reverse { flex-direction: row-reverse; }
+
+.hp-bar-bg {
+  width: 560px;
+  height: 28px;
+  background: #1a1a1a;
+  border: 2px solid #444;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.hp-bar {
+  height: 100%;
+  border-radius: 14px;
+  transition: width 0.25s cubic-bezier(.4,0,.2,1);
+  position: relative;
+}
+.hp-bar::after {
+  content: '';
+  position: absolute;
+  top: 3px; left: 8px; right: 8px;
+  height: 6px;
+  background: rgba(255,255,255,0.25);
+  border-radius: 3px;
+}
+.hp-red  { width: 100%; background: linear-gradient(90deg, #e8001e, #ff5c70); box-shadow: 0 0 12px #e8001e88; }
+.hp-blue { width: 100%; background: linear-gradient(90deg, #ff5c70, #e8001e); box-shadow: 0 0 12px #0033a088; }
+#hud-right .hp-blue { background: linear-gradient(90deg, #0033a0, #4488ff); }
+
+.hp-number {
+  font-family: var(--font-title);
+  font-size: 30px;
+  color: var(--gold);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* HUD Center */
+#hud-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+#round-label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  letter-spacing: 4px;
+  color: #aaa;
+}
+#round-number {
+  font-family: var(--font-title);
+  font-size: 52px;
+  color: var(--gold);
+  line-height: 1;
+  text-shadow: 0 0 30px var(--gold);
+}
+#timer-display {
+  font-family: var(--font-title);
+  font-size: 30px;
+  color: var(--white);
+  letter-spacing: 2px;
+}
+#vs-label {
+  font-family: var(--font-title);
+  font-size: 18px;
+  color: var(--red);
+  letter-spacing: 6px;
+}
+
+/* ── Ring ── */
+#ring {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Ring floor — perspective canvas */
+#ring-floor {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 380px;
+  background:
+    linear-gradient(180deg, #2a0e00 0%, #3d1500 40%, #5a2000 100%);
+  border-top: 6px solid #8b3a00;
+  transform-origin: bottom center;
+}
+#ring-floor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 48%,
+    rgba(255,200,0,0.07) 48%,
+    rgba(255,200,0,0.07) 52%,
+    transparent 52%,
+    transparent 100%
+  );
+}
+/* Center line */
+#ring-floor::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 4px; height: 100%;
+  background: rgba(255,200,0,0.15);
+}
+
+/* ── Ropes ── */
+#ropes {
+  position: absolute;
+  /* Ropes sit between feet and body — roughly 320px from bottom of arena (below ring top) */
+  bottom: 210px;
+  left: 0; right: 0;
+  height: 120px;
+  z-index: 5;
+  pointer-events: none;
+}
+.rope {
+  position: absolute;
+  left: 0; right: 0;
+  height: 6px;
+  border-radius: 3px;
+}
+.rope-top { top: 0;  background: var(--rope1); box-shadow: 0 0 8px var(--rope1); }
+.rope-mid { top: 50%; transform: translateY(-50%); background: var(--rope2); box-shadow: 0 0 6px rgba(255,255,255,0.4); }
+.rope-bot { bottom: 0; background: var(--rope3); box-shadow: 0 0 8px var(--rope3); }
+
+.rope-post {
+  position: absolute;
+  top: -20px;
+  width: 22px;
+  height: 160px;
+  background: linear-gradient(180deg, #c8a000, #7a5e00);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(0,0,0,0.5);
+}
+.left-post  { left: 60px; }
+.right-post { right: 60px; }
+
+/* ── Fighters ── */
+.fighter {
+  position: absolute;
+  bottom: 160px;       /* sit on ring floor */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 6;
+  transition: transform 0.15s ease;
+}
+
+.fighter img {
+  height: 440px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(0,0,0,0.7));
+  transition: filter 0.1s;
+  image-rendering: auto;
+}
+
+.fighter-shadow {
+  width: 180px;
+  height: 24px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.5) 0%, transparent 70%);
+  margin-top: -20px;
+  pointer-events: none;
+}
+
+.left-fighter  { left: 200px; }
+.right-fighter { right: 200px; }
+
+/* Flip right fighter to face left */
+.right-fighter img { transform: scaleX(-1); }
+
+/* Punch animation — lunge forward */
+.left-fighter.punching  { animation: lunge-right 0.35s ease; }
+.right-fighter.punching { animation: lunge-left  0.35s ease; }
+
+@keyframes lunge-right {
+  0%   { transform: translateX(0) scale(1); }
+  40%  { transform: translateX(90px) scale(1.06); }
+  100% { transform: translateX(0) scale(1); }
+}
+@keyframes lunge-left {
+  0%   { transform: translateX(0) scale(1); }
+  40%  { transform: translateX(-90px) scale(1.06); }
+  100% { transform: translateX(0) scale(1); }
+}
+
+/* Hurt flash */
+.fighter.hurt img { filter: drop-shadow(0 0 30px red) saturate(2); }
+
+/* KO pose */
+.fighter.ko img { filter: drop-shadow(0 0 20px #ff0000aa) grayscale(0.4); }
+
+/* ── Damage Numbers ── */
+.damage-pool { position: absolute; top: 40px; left: 50%; pointer-events: none; z-index: 20; }
+
+.dmg-text {
+  position: absolute;
+  font-family: var(--font-title);
+  font-size: 52px;
+  color: var(--gold);
+  text-shadow: 0 0 12px rgba(0,0,0,0.9), 2px 2px 0 #000;
+  white-space: nowrap;
+  animation: float-up 1.2s ease forwards;
+  pointer-events: none;
+}
+@keyframes float-up {
+  0%   { opacity: 1;   transform: translateY(0) scale(1); }
+  60%  { opacity: 1;   transform: translateY(-80px) scale(1.15); }
+  100% { opacity: 0;   transform: translateY(-120px) scale(0.9); }
+}
+
+/* ── Hit Spark ── */
+.hit-spark {
+  position: absolute;
+  width: 90px; height: 90px;
+  pointer-events: none;
+  z-index: 30;
+  animation: spark-pop 0.45s ease forwards;
+}
+.hit-spark::before, .hit-spark::after {
+  content: '💥';
+  position: absolute; inset: 0;
+  font-size: 80px;
+  display: flex; align-items: center; justify-content: center;
+}
+@keyframes spark-pop {
+  0%   { opacity: 1; transform: scale(0.5) rotate(-10deg); }
+  50%  { opacity: 1; transform: scale(1.3) rotate(10deg); }
+  100% { opacity: 0; transform: scale(0.8) rotate(0deg); }
+}
+
+/* ── Screen Shake ── */
+@keyframes shake {
+  0%,100% { transform: translate(0,0) rotate(0deg); }
+  15%  { transform: translate(-8px,4px) rotate(-0.5deg); }
+  30%  { transform: translate(8px,-4px) rotate(0.5deg); }
+  45%  { transform: translate(-6px,3px) rotate(-0.3deg); }
+  60%  { transform: translate(6px,-3px) rotate(0.3deg); }
+  75%  { transform: translate(-3px,2px); }
+  90%  { transform: translate(3px,-2px); }
+}
+#arena.shaking { animation: shake 0.4s ease; }
+
+/* ── KO Screen ── */
+#ko-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.78);
+  z-index: 50;
+  gap: 20px;
+}
+#ko-screen.hidden { display: none; }
+
+#ko-text {
+  font-family: var(--font-title);
+  font-size: 180px;
+  color: var(--gold);
+  letter-spacing: 10px;
+  text-shadow: 0 0 60px var(--gold), 0 0 120px var(--red);
+  animation: ko-pulse 0.8s ease infinite alternate;
+}
+@keyframes ko-pulse {
+  from { transform: scale(0.96); text-shadow: 0 0 40px var(--gold); }
+  to   { transform: scale(1.04); text-shadow: 0 0 80px var(--gold), 0 0 140px var(--red); }
+}
+
+#winner-text {
+  font-family: var(--font-title);
+  font-size: 64px;
+  color: var(--white);
+  letter-spacing: 6px;
+  text-shadow: 0 0 30px rgba(255,255,255,0.5);
+}
+
+#btn-restart {
+  font-family: var(--font-title);
+  font-size: 40px;
+  letter-spacing: 4px;
+  color: #000;
+  background: var(--gold);
+  border: none;
+  border-radius: 8px;
+  padding: 16px 60px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 0 30px var(--gold);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+#btn-restart:hover { transform: scale(1.05); box-shadow: 0 0 50px var(--gold); }
+
+/* ── Test Controls ── */
+#controls {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  z-index: 40;
+  background: rgba(0,0,0,0.75);
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: 1px solid #444;
+}
+.ctrl-title {
+  font-family: var(--font-body);
+  color: #888;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+.btn-attack, .btn-reset {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: transform 0.1s;
+}
+.btn-attack { background: var(--red); color: #fff; }
+.btn-attack:last-of-type { background: var(--blue); }
+.btn-reset  { background: #333; color: #ccc; }
+.btn-attack:hover, .btn-reset:hover { transform: scale(1.06); }
+
+/* ── Live Ticker ── */
+#live-ticker {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  background: var(--red);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  z-index: 45;
+}
+#ticker-text {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: #fff;
+  white-space: nowrap;
+  animation: ticker-scroll 30s linear infinite;
+  padding-left: 100%;
+}
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-200%); }
+}
+
+/* ── Spotlight ── */
+#ring::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  left: 50%; transform: translateX(-50%);
+  width: 900px;
+  height: 800px;
+  background: radial-gradient(ellipse, rgba(255,230,100,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
